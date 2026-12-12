@@ -5,7 +5,7 @@ DeepSeek Harness **bundle 形式**的技能包：**95 个技能**（11 个包内
 | 项 | 值 |
 |---|---|
 | 包位置 | `integrations/deepseek-harness/`（包名 **`dsh-kit`**） |
-| 版本 | **6.2.1** |
+| 版本 | **6.2.2** |
 | 技能 | **95** = 11 个包内自有 + 84 个上游合并（`affaan-m/ECC` 59 / `mattpocock/skills` 19 / `thedotmack/claude-mem` 6 / `alibaba/open-code-review` 0） |
 | 随包参考 | `rules/`（WSL CLI 工具链、代理管理）、`references/`（grow-dream 类型定义 + 上游来源登记） |
 | 上游来源登记 | `references/upstream-sources.md` 与四份分册（论文引用格式：作者/载体/快照 SHA/许可/URL/取用范围/**引用键**） |
@@ -32,6 +32,16 @@ dsh plugin --profile <profile> list --depth 0
 ```powershell
 dsh plugin --profile <profile> remove dsh-kit
 ```
+
+## v6.2.2 变更（DSH 0.3.0-alpha.1 兼容口径）
+
+**行为变更**：无（本包没有运行期代码，`lib/index.js` 仍是空实现）。
+
+- `engines.dsh` 由 `>=0.2.2-rc.2` 抬到 **`>=0.3.0-alpha.1`**，下限取**实机加载通过**的版本。
+- 依据：DSH Desktop 0.3.0-alpha.1（`cordis_inspect` → `Runtime.getVersion`）下本包技能全部可见（95 个），
+  且 patch 用到的 `@deepseek-ai/dsh-skill-filesystem` `Config` 三键（`providerName` / `includeDefaultRoots` /
+  `bundledSkillDir`）在 0.3.0-alpha.1 里既没改名也没删除（另有 `dshHome` / `agentsHome` / `customSkillDirs` 等可选键）。
+- 未改：技能内容、`cordis.patch.yml`、`lib/index.js`、校验门脚本。
 
 ## v6.2.1 变更（ast-grep CLI 引擎"假绿"修复）
 
